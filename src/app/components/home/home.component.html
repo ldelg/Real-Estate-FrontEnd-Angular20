@@ -1,0 +1,9 @@
+<app-listing-grid
+  [items]="homeView()"
+  [total]="totalListings().length"
+  [pageSize]="pageSize()"
+  [pageIndex]="currentPage()"
+  [isFavourite]="isItemFavourite"
+  (pageChange)="onPageChange($event)"
+  (onFavorite)="toggleFavourite($event)"
+/>

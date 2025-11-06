@@ -1,0 +1,46 @@
+<div class="listing-container">
+  @for (item of items(); track item.link) {
+  <div class="listing">
+    <div class="card">
+      <div
+        class="clickable"
+        (click)="openLink(item.link)"
+        (keydown.enter)="openLink(item.link)"
+      >
+        <div class="image">
+          <img
+            class="image"
+            [src]="item.imagenUrl"
+            [alt]="item.titulo || 'Listing image'"
+            loading="lazy"
+          />
+        </div>
+        <div class="info">
+          <h2>€{{ item.precio }}</h2>
+          <p>{{ item.titulo }}</p>
+          <small>{{ item.descripcion }}</small>
+          <div class="small-details">
+            <span>{{ item.habitaciones }} Beds</span>
+            <span>•</span>
+            <span>{{ item.size }} m²</span>
+          </div>
+        </div>
+      </div>
+      <button class="favorite" (click)="onFavorite.emit(item.link)">
+        <mat-icon [ngClass]="{ 'red-heart': isFavourite()(item.link) }">
+          {{ isFavourite()(item.link) ? "favorite" : "favorite_border" }}
+        </mat-icon>
+      </button>
+    </div>
+  </div>
+  }
+
+  <mat-paginator
+    [length]="total()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[1, 2, 3]"
+    [pageIndex]="pageIndex()"
+    (page)="pageChange.emit($event)"
+    aria-label="Select page"
+  ></mat-paginator>
+</div>

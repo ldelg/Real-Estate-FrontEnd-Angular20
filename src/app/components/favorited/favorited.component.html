@@ -1,0 +1,17 @@
+@if (allFavorited().length !== 0) {
+<app-listing-grid
+  [items]="favoritedView()"
+  [total]="allFavorited().length"
+  [pageSize]="pageSize()"
+  [pageIndex]="currentPage()"
+  [isFavourite]="isItemFavourite"
+  (pageChange)="onPageChange($event)"
+  (onFavorite)="toggleFavourite($event)"
+/>
+} @else {
+<div class="empty-state">
+  <mat-icon class="empty-heart">favorite_border</mat-icon>
+  <p>No favorites yet!</p>
+  <p>Add some listings to your favorites by clicking the heart icon.</p>
+</div>
+}

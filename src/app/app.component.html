@@ -1,0 +1,45 @@
+<div class="header">
+  <div class="header-contaner">
+    <h1>Where do you want to live?</h1>
+    <input class="prompt" type="text" placeholder="Search here with AI" />
+    <div class="tabs">
+      <button class="tab" routerLink="/home" routerLinkActive="active">
+        Home
+      </button>
+      <button class="tab" routerLink="/favorited" routerLinkActive="active">
+        Favorited
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="body-wrapper">
+  <div class="filter-container">
+    <input
+      class="search"
+      type="text"
+      placeholder="Filter results with keywords"
+      (input)="onSearchInput($event)"
+    />
+    <div class="filters">
+      <div class="sorting">
+        <button class="sorting-button" (click)="changeSorting('precio')">
+          Price
+          <span>{{ getSortIndicator("precio") }} </span>
+        </button>
+        <button class="sorting-button" (click)="changeSorting('habitaciones')">
+          Beds &amp; baths
+          <span>{{ getSortIndicator("habitaciones") }} </span>
+        </button>
+        <button class="sorting-button" (click)="changeSorting('size')">
+          Home size
+          <span>{{ getSortIndicator("size") }} </span>
+        </button>
+      </div>
+      @if(isResetVisible()) {
+      <button class="reset-button" (click)="resetFilers()">Reset</button>
+      }
+    </div>
+  </div>
+  <router-outlet></router-outlet>
+</div>
